@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmes et Filières - G.S. Génération 2000</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles pour le bouton dark mode FIXE */
+        .theme-toggle-fixed {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .theme-toggle-fixed:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .sun-icon {
+            color: #ffa500;
+            display: block;
+        }
+
+        .moon-icon {
+            color: #2c3e50;
+            display: none;
+        }
+
+        /* Arrière-plan avec image floue */
+        body {
+            background-image: url('Mramani.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: -1;
+        }
+
+        /* Styles pour le mode sombre */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode::before {
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        body.dark-mode header {
+            background-color: rgba(45, 45, 45, 0.95);
+            border-bottom: 1px solid #444;
+        }
+
+        body.dark-mode .logo {
+            color: #ffffff;
+        }
+
+        body.dark-mode nav a {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode nav a:hover {
+            color: #87CEEB;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .content-page {
+            background-color: transparent;
+        }
+
+        body.dark-mode section {
+            background-color: rgba(45, 45, 45, 0.95);
+            border: 1px solid #444;
+        }
+
+        body.dark-mode section:hover {
+            border-color: #87CEEB;
+        }
+
+        body.dark-mode h1, 
+        body.dark-mode h2, 
+        body.dark-mode h3, 
+        body.dark-mode h4 {
+            color: #87CEEB;
+        }
+
+        body.dark-mode ul li {
+            border-left: 3px solid #87CEEB;
+            border-right: 3px solid #87CEEB;
+        }
+
+        body.dark-mode footer {
+            background-color: rgba(45, 45, 45, 0.95);
+            color: #b0b0b0;
+            border-top: 1px solid #444;
+        }
+
+        /* Mode sombre pour le bouton fixe */
+        body.dark-mode .theme-toggle-fixed {
+            background: rgba(45, 45, 45, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        body.dark-mode .theme-toggle-fixed:hover {
+            background: rgba(45, 45, 45, 1);
+        }
+
+        body.dark-mode .sun-icon {
+            display: none;
+        }
+
+        body.dark-mode .moon-icon {
+            display: block;
+            color: #f0f0f0;
+        }
+
+        /* Styles existants et améliorations */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background-color: #2c5530;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        nav a[href="programmes.html"] {
+            background-color: #2c5530;
+            color: white;
+        }
+
+        .content-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c5530;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 4px solid #7ba05b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .content-page > p {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        /* Sections centrées et symétriques - RÉDUITES */
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border: 2px solid #2c5530;
+            border-left: 2px solid #2c5530;
+            border-right: 2px solid #2c5530;
+            transition: all 0.4s ease;
+            max-width: 850px;
+            backdrop-filter: blur(10px);
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: #7ba05b;
+        }
+
+        h2 {
+            color: #2c5530;
+            font-size: 1.9rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        h2::before {
+            content: "";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: #7ba05b;
+        }
+
+        /* Icônes modernes pour chaque section */
+        .premier-cycle h2::before {
+            content: "\f518"; /* Icône graduation cap */
+        }
+
+        .second-cycle h2::before {
+            content: "\f19d"; /* Icône university */
+        }
+
+        h3 {
+            color: #7ba05b;
+            font-size: 1.6rem;
+            margin: 1.5rem 0 1.2rem 0;
+            text-align: center;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        h3::before {
+            content: "\f51c"; /* Icône book-open */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: #7ba05b;
+        }
+
+        h4 {
+            color: #2c5530;
+            font-size: 1.3rem;
+            margin: 1.2rem 0 0.8rem 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        h4::before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #7ba05b;
+        }
+
+        .premiere h4::before {
+            content: "\f5da"; /* Icône clipboard-list */
+        }
+
+        .terminale h4::before {
+            content: "\f559"; /* Icône diploma */
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            display: inline-block;
+            text-align: left;
+        }
+
+        ul li {
+            padding: 0.8rem 1.5rem;
+            margin: 0.8rem auto;
+            background: rgba(248, 249, 250, 0.8);
+            border-left: 3px solid #2c5530;
+            border-right: 3px solid #2c5530;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-align: center;
+            max-width: 450px;
+            font-size: 1rem;
+            position: relative;
+            padding-left: 2.8rem;
+        }
+
+        ul li::before {
+            content: "\f058"; /* Icône check-circle */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #2c5530;
+            font-size: 1rem;
+        }
+
+        ul li:hover {
+            background: rgba(233, 236, 239, 0.9);
+            transform: translateX(0) scale(1.03);
+        }
+
+        ul li strong {
+            color: #2c5530;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        /* Grille pour les sections de terminale - RÉDUITE */
+        .terminales-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .terminale-card {
+            background: linear-gradient(135deg, rgba(248, 249, 250, 0.9), rgba(233, 236, 239, 0.9));
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminale-card::before {
+            content: "\f02d"; /* Icône book */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            font-size: 1.2rem;
+            color: rgba(44, 85, 48, 0.1);
+            z-index: 0;
+        }
+
+        .terminale-card:hover {
+            border-color: #2c5530;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .terminale-card h4 {
+            color: #2c5530;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .terminale-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            background-color: rgba(44, 85, 48, 0.95);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            color: white;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .theme-toggle-fixed {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav {
+                gap: 1rem;
+            }
+            
+            nav a {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .content-page {
+                padding: 1.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 1.5rem 1.2rem;
+                margin: 1.5rem auto;
+                border-radius: 12px;
+            }
+
+            .terminales-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            ul li {
+                padding: 0.7rem 1.2rem;
+                margin: 0.7rem auto;
+                padding-left: 2.5rem;
+            }
+
+            ul li::before {
+                left: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .theme-toggle-fixed {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            section {
+                padding: 1.2rem 1rem;
+            }
+
+            .terminale-card {
+                padding: 1.2rem;
+            }
+
+            h2::before, h3::before, h4::before {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOUTON DARK MODE FIXE - TOUJOURS VISIBLE -->
+    <button class="theme-toggle-fixed" id="themeToggle" title="Changer le thème">
+        <i class="fas fa-sun sun-icon"></i>
+        <i class="fas fa-moon moon-icon"></i>
+    </button>
+
+    <header>
+        <div class="logo">G.S. Génération 2000</div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="programmes.html">Programmes & Filières</a>
+            <a href="contacts.html">Contact & Inscriptions</a>
+        </nav>
+    </header>
+
+    <main class="content-page">
+        <h1>Nos Programmes Éducatifs</h1>
+        <p>L'ecole prive  G.S. Génération 2000 accompagne l'élève depuis ses premiers pas jusqu'à son diplôme de Terminale, avec des programmes adaptés à chaque étape de son développement.</p>
+
+        <section class="premier-cycle">
+            <h2>1. Le Premier Cycle (CP1 - CM2)</h2>
+            <p>Notre programme du primaire met l'accent sur les fondamentaux : lecture, écriture, calcul, et l'éveil aux sciences et à la culture générale. Nous assurons une base solide pour la suite de la scolarité.</p>
+            <ul>
+                <li>Classes : <strong>CP1, CP2, CE1, CE2, CM1, CM2.</strong></li>
+            </ul>
+        </section>
+
+        <section class="second-cycle">
+            <h2>2. Le Second Cycle (Collège et Lycée)</h2>
+            <p>À partir du secondaire, nous préparons activement nos élèves aux examens nationaux et à leur orientation future.</p>
+
+            <h3>Niveau Lycée</h3>
+            <p>Dès la classe de <strong>Seconde Générale (2nde G)</strong>, nous offrons une formation polyvalente. Les élèves choisissent ensuite leur voie :</p>
+
+            <div class="premiere">
+                <h4>Classes de Première :</h4>
+                <ul>
+                    <li><strong>1ère S (Série Scientifique)</strong> : Focus sur les Mathématiques-Sciences et technologies.</li>
+                    <li><strong>1ère A (Série Littéraire)</strong> : Focus sur les Lettres et les Sciences Sociales.</li>
+                </ul>
+            </div>
+
+            <div class="terminale">
+                <h4>Classes de Terminale :</h4>
+                <div class="terminales-grid">
+                    <div class="terminale-card">
+                        <h4>Série Sciences Mathématiques (SM-C)</h4>
+                        <p>Mathématiques-Sciences Physiques et technologique.</p>
+                    </div>
+                    <div class="terminale-card">
+                        <h4>Série Sciences Expérimentales (SE-D)</h4>
+                        <p>Sciences de la Vie et de la Terre (biologie, santé).</p>
+                    </div>
+                    <div class="terminale-card">
+                        <h4>Terminale A1</h4>
+                        <p>Lettres et Mathématiques (équilibre entre les deux domaines).</p>
+                    </div>
+                    <div class="terminale-card">
+                        <h4>Terminale A4</h4>
+                        <p>Langues et Littératures (orientation humanités).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 G.S. Génération 2000. Tous droits réservés.</p>
+        <p>Mramani-Anjouan-Comores, Quartier TSANZONI</p>
+    </footer>
+
+    <script>
+        // Gestion du mode jour/nuit
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            const sunIcon = themeToggle.querySelector('.fa-sun');
+            const moonIcon = themeToggle.querySelector('.fa-moon');
+
+            // Vérifier le thème sauvegardé dans le localStorage
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                enableDarkMode();
+            }
+
+            // Événement de clic sur le bouton
+            themeToggle.addEventListener('click', function() {
+                if (body.classList.contains('dark-mode')) {
+                    disableDarkMode();
+                } else {
+                    enableDarkMode();
+                }
+            });
+
+            function enableDarkMode() {
+                body.classList.add('dark-mode');
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+                localStorage.setItem('theme', 'dark');
+            }
+
+            function disableDarkMode() {
+                body.classList.remove('dark-mode');
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+
+</body>
+</html>

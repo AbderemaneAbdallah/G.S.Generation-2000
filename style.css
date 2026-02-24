@@ -1,0 +1,125 @@
+/* Fichier: assets/css/style.css */
+
+:root {
+    --couleur-primaire: #2c5530; /* Vert foncé, couleur institutionnelle */
+    --couleur-secondaire: #7ba05b; /* Vert clair/olive */
+    --couleur-texte: #333;
+    --couleur-fond: #f8f8f8;
+}
+
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--couleur-primaire);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+nav a:hover {
+    background-color: var(--couleur-secondaire);
+}
+
+main {
+    padding: 0;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('placeholder-school-image.jpg'); /* Remplacer par une image réelle */
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 100px 5%;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: var(--couleur-secondaire);
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-principal:hover {
+    background-color: #4b6e3f;
+}
+
+section {
+    padding: 40px 5%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.presentation, .content-page {
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    margin-top: 30px;
+    padding: 40px;
+    border-radius: 8px;
+}
+
+h2, h3, h4 {
+    color: var(--couleur-primaire);
+    border-bottom: 2px solid var(--couleur-secondaire);
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.stats-grid div {
+    flex-basis: 30%;
+    padding: 15px;
+    background-color: var(--couleur-fond);
+    border-radius: 5px;
+}
+
+footer {
+    background-color: var(--couleur-primaire);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    font-size: 0.9rem;
+}

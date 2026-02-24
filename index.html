@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.S. Génération 2000 - École Complète à Mramani, Anjouan</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Styles pour le bouton dark mode FIXE */
+        .theme-toggle-fixed {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .theme-toggle-fixed:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .sun-icon {
+            color: #ffa500;
+            display: block;
+        }
+
+        .moon-icon {
+            color: #2c3e50;
+            display: none;
+        }
+
+        /* Styles pour le mode sombre */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode header {
+            background-color: #2d2d2d;
+        }
+
+        body.dark-mode .logo {
+            color: #ffffff;
+        }
+
+        body.dark-mode nav a {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode nav a:hover {
+            color: #87CEEB;
+        }
+
+        body.dark-mode .hero {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+        }
+
+        body.dark-mode .presentation {
+            background-color: #2d2d2d;
+        }
+
+        body.dark-mode .stats-grid div {
+            background-color: #3d3d3d;
+            border: 1px solid #555;
+        }
+
+        body.dark-mode footer {
+            background-color: #2d2d2d;
+            color: #b0b0b0;
+        }
+
+        /* Mode sombre pour le bouton fixe */
+        body.dark-mode .theme-toggle-fixed {
+            background: rgba(45, 45, 45, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        body.dark-mode .theme-toggle-fixed:hover {
+            background: rgba(45, 45, 45, 1);
+        }
+
+        body.dark-mode .sun-icon {
+            display: none;
+        }
+
+        body.dark-mode .moon-icon {
+            display: block;
+            color: #f0f0f0;
+        }
+
+        /* Styles existants (conservés pour compatibilité) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2c5530, #7ba05b);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .btn-principal {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: #ff6b35;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: #e55a2b;
+        }
+
+        .presentation {
+            padding: 3rem 2rem;
+            background-color: #f8f9fa;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stats-grid div {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        footer {
+            background-color: #2c5530;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .theme-toggle-fixed {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            header {
+                padding: 1rem;
+            }
+            
+            nav {
+                gap: 0.5rem;
+            }
+            
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .theme-toggle-fixed {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BOUTON DARK MODE FIXE - TOUJOURS VISIBLE -->
+    <button class="theme-toggle-fixed" id="themeToggle" title="Changer le thème">
+        <i class="fas fa-sun sun-icon"></i>
+        <i class="fas fa-moon moon-icon"></i>
+    </button>
+
+    <header>
+        <div class="logo">G.S. Génération 2000</div>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="programmes.html">Programmes & Filières</a>
+            <a href="contacts.html">Contact & Inscriptions</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Bienvenue au Groupe Scolaire Génération 2000</h1>
+            <p>Former l'élite de demain, au cœur de **Tsanzoni, Mramani, Anjouan, Comores**.</p>
+            <a href="programmes.html" class="btn-principal">Découvrir nos Programmes</a>
+        </section>
+
+        <section class="presentation">
+            <h2>L'École de l'Excellence</h2>
+            <p>Le G.S. Génération 2000 est une institution éducative complète offrant un parcours académique de **CP1 à la Terminale**. Nous nous engageons à fournir un environnement d'apprentissage stimulant et rigoureux, essentiel à la réussite de chaque élève.</p>
+            
+            <div class="stats-grid">
+                <div>
+                    <h3>CP1 à Terminale</h3>
+                    <p>Un parcours éducatif complet.</p>
+                </div>
+                <div>
+                    <h3>Tsanzoni, Mramani</h3>
+                    <p>Notre emplacement sur l'île d'Anjouan.</p>
+                </div>
+                <div>
+                    <h3>Filières Variées</h3>
+                    <p>De la 2nde G à la Terminale C, D, A1, A4.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 G.S. Génération 2000. Tous droits réservés.</p>
+        <p>Mramani-Anjouan-Comores, Quartier TSANZONI</p>
+    </footer>
+
+    <script>
+        // Gestion du mode jour/nuit
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const body = document.body;
+            const sunIcon = themeToggle.querySelector('.fa-sun');
+            const moonIcon = themeToggle.querySelector('.fa-moon');
+
+            // Vérifier le thème sauvegardé dans le localStorage
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                enableDarkMode();
+            }
+
+            // Événement de clic sur le bouton
+            themeToggle.addEventListener('click', function() {
+                if (body.classList.contains('dark-mode')) {
+                    disableDarkMode();
+                } else {
+                    enableDarkMode();
+                }
+            });
+
+            function enableDarkMode() {
+                body.classList.add('dark-mode');
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+                localStorage.setItem('theme', 'dark');
+            }
+
+            function disableDarkMode() {
+                body.classList.remove('dark-mode');
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+<link rel="manifest" href="manifest.json">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</body>
+</html>
